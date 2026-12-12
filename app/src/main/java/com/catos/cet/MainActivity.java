@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.content.SharedPreferences;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.JavascriptInterface;
 import android.view.View;
@@ -31,6 +32,7 @@ public class MainActivity extends Activity {
   web.getSettings().setAllowUniversalAccessFromFileURLs(false);
   web.getSettings().setBlockNetworkLoads(true);
   web.addJavascriptInterface(new Progress(),"CatosProgress");
+  web.setWebChromeClient(new WebChromeClient());
   web.setWebViewClient(new WebViewClient(){
    @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r){return true;}
    @Override public boolean shouldOverrideUrlLoading(WebView v,String url){return true;}

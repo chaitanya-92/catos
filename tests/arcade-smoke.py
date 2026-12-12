@@ -11,7 +11,7 @@ def launch():
 def screenshot(name):
     Path('shots/'+name+'.png').write_bytes(adb('exec-out','screencap','-p'))
 def find(label, tap=False):
-    end=time.monotonic()+42
+    end=time.monotonic()+24
     while time.monotonic()<end:
         try:
             adb('shell','uiautomator','dump','/sdcard/arcade.xml')
@@ -57,15 +57,17 @@ try:
     find('Mocks')
     screenshot('training')
     find('Mocks',True)
-    find('Mock 1')
+    find('150 questions Mock 1 Unseen here')
     screenshot('mocks')
     back()
     find('Start adaptive set')
     back()
     find('Resume sprint')
     find('Progress',True)
+    adb('shell','input','swipe','545','1710','545','480','350')
+    time.sleep(1)
     find('Export progress',True)
-    find('Save')
+    find('Save(?: file)?')
     screenshot('files')
     print('Arcade offline launch, sprint, restart, tests, back and document picker passed.')
 finally:

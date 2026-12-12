@@ -1,0 +1,86 @@
+name: Build Catos Arcade
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'arcade/**'
+      - 'app/src/main/assets/air/**'
+      - '.github/workflows/arcade.yml'
+      - 'tests/arcade*'
+      - 'settings.gradle'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  arcade:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check gameplay and mock scoring
+        run: node --test tests/air.test.cjs
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android SDK
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          if [ ! -d "$SDK_ROOT/platforms/android-35" ] || [ ! -x "$SDK_ROOT/build-tools/35.0.0/apksigner" ]; then
+            MANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n 1)"
+            test -n "$MANAGER"
+            set +o pipefail
+            yes | "$MANAGER" --sdk_root="$SDK_ROOT" --licenses >/dev/null
+            set -o pipefail
+            "$MANAGER" --sdk_root="$SDK_ROOT" "platforms;android-35" "build-tools;35.0.0"
+          fi
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Assemble Catos Arcade
+        run: gradle --no-daemon :arcade:assembleDebug
+      - name: Check application ID, bundled assets and signature
+        run: |
+          APK=arcade/build/outputs/apk/debug/arcade-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" > /tmp/arcade-info
+          grep "package: name='com.catos.cet.arcade'" /tmp/arcade-info
+          grep "launchable-activity: name='com.catos.cet.arcade.ArcadeActivity'" /tmp/arcade-info
+          unzip -p "$APK" assets/air/edition.js | grep 'catosArcade=true'
+          unzip -p "$APK" assets/air/style.css | cmp app/src/main/assets/air/style.css -
+          cp "$APK" Catos-Arcade-0.7.0.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Catos-Arcade-0.7.0
+          path: Catos-Arcade-0.7.0.apk
+          if-no-files-found: error
+          retention-days: 30
+      - name: Enable hardware acceleration for this runner
+        run: |
+          if [ ! -w /dev/kvm ]; then
+            sudo chgrp "$(id -gn)" /dev/kvm
+            sudo chmod g+rw /dev/kvm
+          fi
+      - name: Check the installed game without a connection
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          script: python3 tests/arcade-smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Arcade-emulator-check
+          path: shots/
+          if-no-files-found: ignore
+          retention-days: 7

@@ -1,0 +1,28 @@
+plugins { id 'com.android.application' version '8.7.3' }
+
+// Package the same assets used by the browser edition without the Classic bank or Phaser.
+def webRoot = layout.buildDirectory.dir('generated/catos')
+def bundleWeb = tasks.register('bundleWeb', Sync) {
+    from('../app/src/main/assets') {
+        include 'air/**'
+        exclude 'air/edition.js'
+    }
+    into webRoot
+}
+android {
+    namespace 'com.catos.cet.arcade'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.catos.cet.arcade'
+        minSdk 26
+        targetSdk 34
+        versionCode 8
+        versionName '0.7.0'
+    }
+    sourceSets.main.assets.srcDir(webRoot)
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+tasks.named('preBuild').configure { dependsOn(bundleWeb) }

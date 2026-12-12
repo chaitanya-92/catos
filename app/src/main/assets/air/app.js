@@ -105,7 +105,7 @@ function practiceList(){
 }
 function practice(){
  const total=practiceUnits.reduce((n,u)=>n+u.qs.length,0).toLocaleString('en-IN')
- return pageHead('Practice',total+' drill questions across ${Object.keys(topics).length} topics. Mocks use a separate pool. Get an explanation after every answer.')+
+ return pageHead('Practice',total+' drill questions across '+Object.keys(topics).length+' topics. Mocks use a separate pool. Get an explanation after every answer.')+
  `<div class="controls"><div>${tabs(['VARC','LR','AR','QA'],subject,'subject')}${tabs(['Mixed','Unseen','Hard'],practiceMode,'mode')}</div>
  <div class="search"><label>${ico('search',19)}<input id="find" placeholder="Find a topic" aria-label="Find a topic" value="${esc(search)}"></label><div class="size">Round size ${tabs(['5','10','20'],String(practiceSize),'size')}</div></div></div>
  <p class="note">Choose a topic to start. Reading rounds use one passage. Other sets stay together, so round sizes can vary.</p>
@@ -147,7 +147,7 @@ function stats(){
  const sc=all.filter(x=>x.group===g),total=sc.reduce((n,o)=>n+o.n,0),hits=sc.reduce((n,o)=>n+o.hits,0)
  return `<div class="skill"><b>${g}</b><span>${hits} / ${total} correct</span><b>${pct(hits,total)}</b><progress max="${total||1}" value="${hits}"></progress></div>`}).join('')}</section></div>
  ${n?`<h2 class="sub">Topic results</h2><div class="reviewList">${Object.entries(reports).sort(([,a],[,b])=>a.hits/a.n-b.hits/b.n).map(([t,r])=>btn((r.kind?'game:':'again:')+(r.kind||t),`<b>${esc(t)}</b><span>${r.hits}/${r.n} · ${pct(r.hits,r.n)} · ${Math.round(r.time/r.n/1000)}s avg.</span>`,'resultrow')).join('')}</div>`:''}
- <p class="note">Local progress stays on this device. Optional syncing is under AIR 1. Clearing site data removes the local copy. ${edition==='Catos Android'?'':btn('backup','Export progress','link')+' · '+btn('restore','Import progress','link')}<input type="file" id="upload" accept="application/json" hidden></p>`
+ <p class="note">Local progress stays on this device. Optional syncing is under AIR 1. Clearing site data removes the local copy. ${edition==='Catos Android'&&!window.catosArcade?'':btn('backup','Export progress','link')+' · '+btn('restore','Import progress','link')}<input type="file" id="upload" accept="application/json" hidden></p>`
 }
 function render(top=false){
  if(page==='test')return testScreen(top)
@@ -367,8 +367,12 @@ function actInGame(key,v){
  if(key==='key'&&p.length<b.answer.length)p.push(b.choices[i])
  persist();showRun()
 }
+function backupText(){
+ return JSON.stringify({format:2,air:state.air,hist:state.hist,days:state.days,bookmarks:state.bookmarks,sprints:state.sprints})
+}
 function backup(){
- const blob=new Blob([JSON.stringify({format:2,air:state.air,hist:state.hist,days:state.days,bookmarks:state.bookmarks,sprints:state.sprints})],{type:'application/json'})
+ if(window.catosArcade){window.location.href='catos://progress/export';return}
+ const blob=new Blob([backupText()],{type:'application/json'})
  const a=document.createElement('a');a.download='Catos-'+today()+'.json';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 async function importProgress(file){
@@ -421,7 +425,9 @@ function handle(action){
   case 'game':return gameRound(v)
   case 'daily':return daily()
   case 'backup':return backup()
-  case 'restore':return $('#upload').click()
+  case 'restore':
+   if(window.catosArcade){window.location.href='catos://progress/import';return}
+   return $('#upload').click()
  }
  render()
 }
@@ -455,7 +461,7 @@ window.addEventListener('pagehide',()=>{collect();persist()})
 window.addEventListener('pageshow',()=>{if(!tick)startTimer()})
 setInterval(()=>{const t=$('#timer');if(t&&tick)t.textContent=clock(state.run.time+Date.now()-tick)},500)
 airInit()
-if(!state.air.attempt&&(edition!=='Catos Web'||window.location?.hash==='#air')){page='air'}
+if(!state.air.attempt&&((edition!=='Catos Web'&&!window.catosArcade)||window.location?.hash==='#air')){page='air'}
 if(!state.air.attempt&&state.run&&finished()){page='play'}
 setInterval(tickExam,500)
 document.addEventListener('visibilitychange',()=>{if(page==='test'){examTime();persist();tickExam()}})
@@ -472,6 +478,14 @@ window.airBack=()=>{
  if(modal.open){modal.close();return true}
  if(page==='test'){if(examJump){examJump=false;render(true)}else{notify('Test saved. The timer keeps running.');examTime();persist();return false}return true}
  if(page==='play'){leaveRun();return true}
- if(page==='air'&&reportId){reportId=null;render(true);return true}
+ if(page==='air'&&reportId){
+  if(window.catosArcade&&reviewIndex>=0)reviewIndex=-1
+  else reportId=null
+  render(true);return true
+ }
+ if(window.catosArcade){
+  if(page==='air'&&airTab!=='Train'){handle('airTab:Train');return true}
+  if(page!=='arcade'){handle('nav:arcade');return true}
+ }
  return false
 }

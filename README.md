@@ -2,7 +2,15 @@
 
 Android-first practice arcade for MAH MBA CET, inspired by Munnicato. Package: `com.catos.cet`. Android 6+ with a current Android System WebView.
 
-## Download
+## Catos Arcade for Android
+
+[Download the standalone Arcade build](https://github.com/chaitanya-92/catos/actions/workflows/arcade.yml) by choosing a successful run and its Catos-Arcade-0.7.0 artifact. Extract and install the APK. This debug build runs on Android 8+ with a current Android System WebView. The purple cat icon opens Daily Sprint and the game library directly.
+
+The standalone package `com.catos.cet.arcade` can coexist with Classic. It uses the shared game, artwork, fonts and questions from `app/src/main/assets/air`. You can play offline. To transfer completed progress, use Progress → Export progress and then Import progress on the other device, or sign into AIR 1 → Sync for shared summaries. Active sessions stay on their original device. Save a backup before changing builds because debug signing keys may vary.
+
+To compile locally with JDK 17, Gradle 8.9 and Android SDK 35, run `gradle :arcade:assembleDebug`. The Arcade workflow checks the package, signature and installed app on an Android 14 emulator.
+
+## Classic download
 Open [Android APK builds](https://github.com/chaitanya-92/catos/actions/workflows/android-apk.yml), choose a successful run, download **Catos-Android-0.6.0**, extract the ZIP and install app-debug.apk. This is a debug-signed sideload build, not a Play Store release. Builds from different ephemeral debug signing keys may not upgrade each other; uninstalling clears progress. A stable release signing key is needed for persistent upgrades.
 
 ## AIR 1 training

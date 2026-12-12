@@ -3,7 +3,7 @@
 Android-first practice arcade for MAH MBA CET, inspired by Munnicato. Package: `com.catos.cet`. Android 6+ with a current Android System WebView.
 
 ## Download
-Open [Android APK builds](https://github.com/chaitanya-92/catos/actions/workflows/android-apk.yml), choose a successful run, download **Catos-Android-0.2.0**, extract the ZIP and install app-debug.apk. This is a debug-signed sideload build, not a Play Store release. Builds from different ephemeral debug signing keys may not upgrade each other; uninstalling clears progress. A stable release signing key is needed for persistent upgrades.
+Open [Android APK builds](https://github.com/chaitanya-92/catos/actions/workflows/android-apk.yml), choose a successful run, download **Catos-Android-0.3.0**, extract the ZIP and install app-debug.apk. This is a debug-signed sideload build, not a Play Store release. Builds from different ephemeral debug signing keys may not upgrade each other; uninstalling clears progress. A stable release signing key is needed for persistent upgrades.
 
 ## Features
 - 1,144 standalone verbal questions across 9 topics, 41 complete RC passages (199 questions), 1,347 LR questions across 30 chapters; 312 generated abstract figure puzzles across five families; 3,002 questions total.
@@ -30,4 +30,7 @@ gradle :app:assembleDebug
 ```
 APK: app/build/outputs/apk/debug/app-debug.apk.
 
-Progress stays on this device; no cloud sync, export or account recovery in v0.2.0.
+Progress stays on this device; no cloud sync, export or account recovery in v0.3.0.
+
+### Terminal edition
+Near-black terminal chrome, local monospace UI, command-style controls, green PASS / red FAIL feedback, and readable sans-serif prose for RC and question text. Android status/navigation bars match the theme.

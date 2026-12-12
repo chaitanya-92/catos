@@ -32,8 +32,8 @@
  function arena(g,icon,desc){const n=qCount(units.filter(u=>u.group===g));return '<button class="arena" data-action="go" data-value="'+g+'"><span class="arena-icon">'+icon+'</span><span><strong>'+names[g]+'</strong><small>'+esc(desc)+' · '+n+' questions</small></span><b>›</b></button>'}
  function home(){const s=E.stats(all,data),d=today();return heading('CATOS / MISSION JBIMS','Every break counts.','MAH MBA CET · AIR 1 training')+
  '<section class="hero"><span class="eyebrow">DAILY MISSION</span><h2>Build accuracy. Then speed.</h2><div class="metrics">'+stat(streak(),'Day streak')+stat(d.correct||0,'Correct today')+stat(Math.floor(d.seconds/60)+'m','Answer time')+'</div>'+goal('varc','Verbal questions',data.goals.varc)+goal('lr','Logical reasoning',data.goals.lr)+goal('rc','RC questions',data.goals.rc)+'</section>'+
- (active()?btn('Resume unfinished challenge','resume','','primary'):'')+
- '<h2>Choose an arena</h2>'+arena('varc','Aa','Grammar, vocabulary, jumbles')+arena('rc','▤','Complete reading passages')+arena('lr','◇','30 reasoning chapters')+
+ (active()?btn('Resume unfinished challenge','resume','','primary'):session()?.done?btn('Review last challenge','resume','','secondary'):'')+
+ btn('Daily mixed sprint · 20 questions','daily','','primary')+'<h2>Choose an arena</h2>'+arena('varc','Aa','Grammar, vocabulary, jumbles')+arena('rc','▤','Complete reading passages')+arena('lr','◇','30 reasoning chapters')+
  '<section class="panel"><h2>Your progress</h2><div class="metrics">'+stat(s.seen,'Unique seen')+stat(s.fresh===null?'—':s.fresh+'%','First attempt')+stat(s.wrong,'To revisit')+'</div><p class="muted">All practice and progress stay on this device. Original questions; difficulty is editorial, not independently verified.</p></section>';
  }
  function dashboard(){const us=units.filter(u=>u.group===group),qs=us.flatMap(u=>u.questions),s=E.stats(qs,data),available=E.eligible(units,data,config()),n=qCount(available);
@@ -67,8 +67,8 @@
  function render(){root.innerHTML='<header><div class="brand"><span class="mark">C</span><strong>catos<span>.</span></strong></div><span class="offline">● OFFLINE</span></header><div class="content">'+(saveError?'<p role="alert">Unable to save progress. Device storage may be full.</p>':'')+(page==='home'?home():page==='review'?review():page==='game'?game():dashboard())+'</div>'+(page==='game'?'':nav());}
  root.addEventListener('click',ev=>{const b=ev.target.closest('button[data-action]');if(!b||b.disabled)return;const a=b.dataset.action,v=b.dataset.value;switch(a){
  case'go':go(v);break;case'topic':topic=v;render();window.scrollTo(0,0);break;case'quick':{const [g,m]=v.split(':');group=g;page=g;topic='all';hard=false;mode=m;render();window.scrollTo(0,0);break}
- case'start':start();break;case'resume':page='game';render();window.scrollTo(0,0);break;case'pause':go('home');break;case'answer':answer(Number(v));break;case'skip':answer(null);break;case'next':next();break;case'submit':if(confirm('Submit now? Remaining questions will count as skipped.'))finish();break;
- case'finish':{const g=session().group;data.session=null;persist();go(g);break}case'context':showContext=!showContext;render();break;case'save':data.history[v]={...data.history[v],saved:!data.history[v]?.saved};persist();render();break;
+ case'daily':group='mixed';topic='all';mode='mixed';count=20;hard=false;start();break;case'start':start();break;case'resume':page='game';render();window.scrollTo(0,0);break;case'pause':go('home');break;case'answer':answer(Number(v));break;case'skip':answer(null);break;case'next':next();break;case'submit':if(confirm('Submit now? Remaining questions will count as skipped.'))finish();break;
+ case'finish':{const g=session().group;data.session=null;persist();go(g==='mixed'?'home':g);break}case'context':showContext=!showContext;render();break;case'save':data.history[v]={...data.history[v],saved:!data.history[v]?.saved};persist();render();break;
  }});
  root.addEventListener('change',ev=>{const k=ev.target.dataset.setting,g=ev.target.dataset.goal,v=ev.target.value;if(k){if(k==='topic')topic=v;if(k==='mode')mode=v;if(k==='count')count=Number(v);if(k==='hard')hard=v==='true';render()}if(g){data.goals[g]=Math.max(1,Math.min(300,Math.round(Number(v)||1)));persist();render()}});
  window.catosBack=()=>{if(page==='game')go('home');else if(page!=='home')go('home')};

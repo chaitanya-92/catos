@@ -1,0 +1,30 @@
+name: Mobile layout checks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile-layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser and local game runtime
+        run: |
+          npm install --prefix "$RUNNER_TEMP/catos-ui" --no-audit --no-fund playwright@1.51.1 phaser@3.90.0
+          mkdir -p app/src/main/assets/vendor ui-screenshots
+          cp "$RUNNER_TEMP/catos-ui/node_modules/phaser/dist/phaser.min.js" app/src/main/assets/vendor/
+          "$RUNNER_TEMP/catos-ui/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Check all game families at 320, 360 and 412 pixels
+        run: NODE_PATH="$RUNNER_TEMP/catos-ui/node_modules" node tests/mobile-layout.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Catos-mobile-previews
+          path: ui-screenshots/
+          if-no-files-found: ignore

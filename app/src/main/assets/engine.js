@@ -3,7 +3,7 @@
  const day=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
  const plus=(date,n)=>{const d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
  const hash=id=>{let h=2166136261;for(const c of id)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
- const reserved=u=>hash(u.id)%5===0;
+ const reserved=u=>!u.imported&&hash(u.id)%5===0;
  const shuffle=(a,random=Math.random)=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
  function makeUnits(english,lr,rc,abstract=[]){
   const make=(q,group)=>({...q,group,seconds:Math.min(300,Math.max(10,Number(q.seconds)||45))});
@@ -22,6 +22,7 @@
    const h=u.questions.map(q=>data.history[q.id]||{}),fresh=h.every(x=>!x.attempts);
    if(config.mode==='checkpoint')return reserved(u)&&fresh;
    if(reserved(u)&&!data.released[u.id])return false;
+   if(config.mode==='pyq')return u.imported===true;
    if(config.mode==='unseen')return fresh;
    if(config.mode==='mistakes')return h.some(x=>x.last==='wrong'||x.last==='skipped');
    if(config.mode==='saved')return h.some(x=>x.saved);

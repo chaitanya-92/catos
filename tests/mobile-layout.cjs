@@ -1,0 +1,18 @@
+const { chromium } = require('playwright');
+const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs'),{pathToFileURL}=require('node:url');
+(async()=>{
+ const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+ try {
+ for(const width of [320,360,412]){
+ const page=await browser.newPage({viewport:{width,height:740},isMobile:true,hasTouch:true,deviceScaleFactor:1});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
+ const url=pathToFileURL(path.resolve('app/src/main/assets/index.html')).href;
+ await page.goto(url);await page.locator('.quick-hero').waitFor();
+ const click=async(action,value)=>{const loc=page.locator('button[data-action="'+action+'"]'+(value===undefined?'':'[data-value="'+value+'"]'));await loc.first().click()};
+ const geometry=async(label)=>{const m=await page.evaluate(()=>({width:innerWidth,doc:document.documentElement.scrollWidth,brand:getComputedStyle(document.querySelector('.brand strong')).color,footer:document.querySelector('.game-actions')?.getBoundingClientRect().bottom}));assert.ok(m.doc<=m.width+1,label+' overflows: '+JSON.stringify(m));assert.equal(m.brand,'rgb(24, 43, 36)');if(m.footer!==undefined)assert.ok(m.footer<=741,label+' footer outside viewport');};
+ await geometry('home');await page.screenshot({path:'ui-screenshots/home-'+width+'.png'});
+ for(const g of ['varc','lr','rc','abstract']){await page.locator('nav [data-value="'+g+'"]').click();await geometry(g+' menu');await click(g==='rc'?'quick-rc':'quick-section');await geometry(g+' game');const first=page.locator('[data-action="answer"]').first();if(await first.count())await first.click();else await click('skip');await geometry(g+' feedback');await click('submit');await geometry(g+' result');await page.locator('.result-card > summary').first().click();await geometry(g+' expanded solution');if(g==='abstract'){assert.equal(await page.locator('.result-card[open] .answer-figure').count(),2);await page.screenshot({path:'ui-screenshots/abstract-review-'+width+'.png'});}await click('finish');}
+ assert.deepEqual(errors,[]);await page.close();
+ }
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1});

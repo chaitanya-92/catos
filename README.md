@@ -3,21 +3,31 @@
 Android-first practice arcade for MAH MBA CET, inspired by Munnicato. Package: `com.catos.cet`. Android 6+ with a current Android System WebView.
 
 ## Download
-Open [Android APK builds](https://github.com/chaitanya-92/catos/actions/workflows/android-apk.yml), choose a successful run, download **Catos-Android-0.1.0**, extract the ZIP and install app-debug.apk. This is a debug-signed sideload build, not a Play Store release. Builds from different ephemeral debug signing keys may not upgrade each other; uninstalling clears progress. A stable release signing key is needed for persistent upgrades.
+Open [Android APK builds](https://github.com/chaitanya-92/catos/actions/workflows/android-apk.yml), choose a successful run, download **Catos-Android-0.2.0**, extract the ZIP and install app-debug.apk. This is a debug-signed sideload build, not a Play Store release. Builds from different ephemeral debug signing keys may not upgrade each other; uninstalling clears progress. A stable release signing key is needed for persistent upgrades.
 
 ## Features
-- 1,144 standalone verbal questions across 9 topics, 41 complete RC passages (199 questions), 1,347 LR questions across 30 chapters; 2,690 questions total.
+- 1,144 standalone verbal questions across 9 topics, 41 complete RC passages (199 questions), 1,347 LR questions across 30 chapters; 312 generated abstract figure puzzles across five families; 3,002 questions total.
 - Fresh, mixed, timed sprint, mistake battle, saved questions, spaced review, and reserved unseen checkpoints. LR puzzle and RC sets stay together.
 - Daily targets, daily mixed sprint, streaks, chapter progress, first-attempt accuracy and answer time.
 - Native SharedPreferences persistence for progress and unfinished rounds. No internet permission, no backend, no sign-in, and no remote assets. The Android WebView displays bundled local files.
 - No claims of official PYQ provenance or independently calibrated CET difficulty. Content is a snapshot of original Munnicato and PrepAtlas practice, structurally screened; content accuracy and difficulty require further human review. RC checkpoint exposure elsewhere cannot be detected.
 
+## Game-first upgrade
+- Phaser 3.90 runtime is bundled at build time for local particles and combo effects; reading and answer controls remain accessible HTML.
+- One-tap game tiles, tap-to-order para jumbles, Reading Quest evidence selection, immediate solutions after correct and incorrect answers, and a reserved 110-question checkpoint (60 LR, 40 VARC including RC, 10 abstract). Its 85-minute budget is a training choice, not an official exam time limit. The checkpoint withholds solutions until submission.
+- Cetking paper index: https://cetking.com/mba-cet-actual-papers/ (22 papers, 2023–2026). The public repository does not contain a copied Cetking collection. Bundled original practice is not official PYQ or independently difficulty-validated.
+- Other proposed bespoke game mechanics and further abstract families are pending; no full-mark guarantee.
+
 ## Build
 GitHub Actions builds on pushes to main. Alternatively use JDK 17, Gradle 8.9 and Android SDK 35, then:
 ```sh
+npm install --prefix /tmp/catos-game phaser@3.90.0
+mkdir -p app/src/main/assets/vendor
+cp /tmp/catos-game/node_modules/phaser/dist/phaser.min.js app/src/main/assets/vendor/
+cp /tmp/catos-game/node_modules/phaser/LICENSE.md app/src/main/assets/vendor/PHASER-LICENSE.md
 node --test tests/*.test.cjs
 gradle :app:assembleDebug
 ```
 APK: app/build/outputs/apk/debug/app-debug.apk.
 
-Progress stays on this device; no cloud sync, export or account recovery in v0.1.0.
+Progress stays on this device; no cloud sync, export or account recovery in v0.2.0.

@@ -3,11 +3,11 @@ import re, subprocess, time
 from pathlib import Path
 from xml.etree import ElementTree
 
-PKG='com.catos.cet.arcade'
+PKG='com.catos.cet.arcade.study'
 def adb(*args):
     return subprocess.check_output(['adb', *args],timeout=40)
 def launch():
-    adb('shell','am','start','-W','-n',PKG+'/.ArcadeActivity')
+    adb('shell','am','start','-W','-n',PKG+'/com.catos.cet.arcade.ArcadeActivity')
 def screenshot(name):
     Path('shots/'+name+'.png').write_bytes(adb('exec-out','screencap','-p'))
 def find(label, tap=False):
@@ -45,6 +45,14 @@ try:
     launch()
     find('Start sprint')
     screenshot('home')
+    find('Learn',True)
+    find('Learn fractions and percentages')
+    screenshot('learn')
+    find('Learn fractions and percentages',True)
+    find('Fractions and percentages')
+    screenshot('fractions')
+    back()
+    back()
     find('Start sprint',True)
     find('1 / 10')
     screenshot('sprint')

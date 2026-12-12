@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: '22'
       - name: Check gameplay and mock scoring
-        run: node --test tests/air.test.cjs
+        run: node --test tests/air.test.cjs tests/academy.test.cjs
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -51,15 +51,15 @@ jobs:
           APK=arcade/build/outputs/apk/debug/arcade-debug.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK"
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" > /tmp/arcade-info
-          grep "package: name='com.catos.cet.arcade'" /tmp/arcade-info
+          grep "package: name='com.catos.cet.arcade.study'" /tmp/arcade-info
           grep "launchable-activity: name='com.catos.cet.arcade.ArcadeActivity'" /tmp/arcade-info
           unzip -p "$APK" assets/air/edition.js | grep 'catosArcade=true'
           unzip -p "$APK" assets/air/style.css | cmp app/src/main/assets/air/style.css -
-          cp "$APK" Catos-Arcade-0.7.0.apk
+          cp "$APK" Catos-Learn-0.8.0.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Catos-Arcade-0.7.0
-          path: Catos-Arcade-0.7.0.apk
+          name: Catos-Learn-0.8.0
+          path: Catos-Learn-0.8.0.apk
           if-no-files-found: error
           retention-days: 30
       - name: Enable hardware acceleration for this runner

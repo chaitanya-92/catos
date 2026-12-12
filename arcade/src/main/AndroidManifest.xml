@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
-    <application android:label="Catos Arcade" android:icon="@drawable/arcade_icon"
+    <application android:label="Catos Learn" android:icon="@drawable/arcade_icon"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:allowBackup="false" android:usesCleartextTraffic="false" android:hardwareAccelerated="true">
         <activity android:name=".ArcadeActivity" android:exported="true"

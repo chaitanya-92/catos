@@ -13,11 +13,11 @@ android {
     namespace 'com.catos.cet.arcade'
     compileSdk 35
     defaultConfig {
-        applicationId 'com.catos.cet.arcade'
+        applicationId 'com.catos.cet.arcade.study'
         minSdk 26
         targetSdk 34
-        versionCode 8
-        versionName '0.7.0'
+        versionCode 9
+        versionName '0.8.0'
     }
     sourceSets.main.assets.srcDir(webRoot)
     compileOptions {

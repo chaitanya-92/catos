@@ -3,13 +3,17 @@
 Android-first practice arcade for MAH MBA CET, inspired by Munnicato. Package: `com.catos.cet`. Android 6+ with a current Android System WebView.
 
 ## Download
-Open [Android APK builds](https://github.com/chaitanya-92/catos/actions/workflows/android-apk.yml), choose a successful run, download **Catos-Android-0.5.0**, extract the ZIP and install app-debug.apk. This is a debug-signed sideload build, not a Play Store release. Builds from different ephemeral debug signing keys may not upgrade each other; uninstalling clears progress. A stable release signing key is needed for persistent upgrades.
+Open [Android APK builds](https://github.com/chaitanya-92/catos/actions/workflows/android-apk.yml), choose a successful run, download **Catos-Android-0.6.0**, extract the ZIP and install app-debug.apk. This is a debug-signed sideload build, not a Play Store release. Builds from different ephemeral debug signing keys may not upgrade each other; uninstalling clears progress. A stable release signing key is needed for persistent upgrades.
+
+## AIR 1 training
+
+Open AIR 1 from the Play screen. The standalone training module bundles eight full mocks, 20 timed challenges, and sectional tests locally. Network access is for opt-in PrepAtlas sync. Source links open in the browser. Classic history is kept separate.
 
 ## Features
 - 1,144 standalone verbal questions across 9 topics, 41 complete RC passages (199 questions), 1,347 LR questions across 30 chapters; 312 generated abstract figure puzzles across five families; 3,002 questions total.
 - Fresh, mixed, timed sprint, mistake battle, saved questions, spaced review, and reserved unseen checkpoints. LR puzzle and RC sets stay together.
 - Daily targets, daily mixed sprint, streaks, chapter progress, first-attempt accuracy and answer time.
-- Native SharedPreferences persistence for progress and unfinished rounds. No internet permission, no backend, no sign-in, and no remote assets. The Android WebView displays bundled local files.
+- Native SharedPreferences persistence for progress and unfinished rounds. Classic mode uses local storage. AIR 1 adds optional account sync. The Android WebView displays bundled local files.
 - No claims of official PYQ provenance or independently calibrated CET difficulty. Content is a snapshot of original Munnicato and PrepAtlas practice, structurally screened; content accuracy and difficulty require further human review. RC checkpoint exposure elsewhere cannot be detected.
 
 ## Game-first upgrade
@@ -30,7 +34,7 @@ gradle :app:assembleDebug
 ```
 APK: app/build/outputs/apk/debug/app-debug.apk.
 
-Progress stays on this device; no cloud sync, export or account recovery in v0.5.0.
+Progress stays on this device; no cloud sync, export or account recovery in v0.6.0.
 
 ### Terminal edition
 Near-black terminal chrome, local monospace UI, command-style controls, green PASS / red FAIL feedback, and readable sans-serif prose for RC and question text. Android status/navigation bars match the theme.

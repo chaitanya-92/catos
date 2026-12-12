@@ -49,7 +49,7 @@ jobs:
       - name: Upload Catos APK
         uses: actions/upload-artifact@v4
         with:
-          name: Catos-Android-0.5.1
+          name: Catos-Android-0.6.0
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30

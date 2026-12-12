@@ -14,6 +14,7 @@ public class MainActivity extends Activity {
  private WebView web;
  private static final String HOME="file:///android_asset/index.html";
  public final class Progress {
+  @JavascriptInterface public void openAir(){runOnUiThread(()->startActivity(new android.content.Intent(MainActivity.this,AirActivity.class)));}
   private final SharedPreferences prefs=getSharedPreferences("catos_progress",MODE_PRIVATE);
   @JavascriptInterface public String read(){return prefs.getString("state","{}");}
   @JavascriptInterface public boolean save(String json){return json!=null && json.length()<8_000_000 && prefs.edit().putString("state",json).commit();}

@@ -1,16 +1,16 @@
 (function(g){
  const bank=[],mod=(v,n)=>(v%n+n)%n;
- const colors=['#252c39','#67788f','#a9b7c6'];
+ const colors=['#202932','#465967','#536673'];
  // A chiral marker, four dot locations and fill state; all choices are distinguishable.
  function tile(angle,dot,fill,shape=0,mirror=false){
   return {angle:mod(angle,8),dot:mod(dot,4),fill:mod(fill,2),shape:mod(shape,3),mirror:!!mirror};
  }
  const key=t=>[t.angle,t.dot,t.fill,t.shape,Number(t.mirror)].join(':');
  function svg(t){
-  if(!t)return '<svg viewBox="0 0 76 76" aria-label="Missing figure"><rect x="2" y="2" width="72" height="72" rx="9" fill="#f4f3ee" stroke="#b7b6b0" stroke-dasharray="4 3"/><text x="38" y="47" text-anchor="middle" font-size="28" fill="#555">?</text></svg>';
+  if(!t)return '<svg viewBox="0 0 76 76" aria-label="Missing figure"><rect x="2" y="2" width="72" height="72" rx="9" fill="#f5f7f6" stroke="#b7b6b0" stroke-dasharray="4 3"/><text x="38" y="47" text-anchor="middle" font-size="28" fill="#555">?</text></svg>';
   const shapes=['M-13 -14H10V-6H-3V14H-13Z','M-13 -14H13V-6H2V4H9V14H-13Z','M-14 -12H14V-2H4V13H-7V-2H-14Z'];
   const pts=[[17,17],[59,17],[59,59],[17,59]],p=pts[t.dot];
-  return '<svg viewBox="0 0 76 76" role="img" aria-label="Figure"><rect x="2" y="2" width="72" height="72" rx="8" fill="#f7f6f2" stroke="#b8b9c1"/><g transform="translate(38 38) rotate('+(t.angle*45)+') scale('+(t.mirror?-1:1)+' 1)"><path d="'+shapes[t.shape]+'" fill="'+(t.fill?colors[t.shape]:'none')+'" stroke="'+colors[t.shape]+'" stroke-width="2.6" stroke-linejoin="round"/></g><circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="#252c39"/></svg>';
+  return '<svg viewBox="0 0 76 76" role="img" aria-label="Figure"><rect x="2" y="2" width="72" height="72" rx="8" fill="#ffffff" stroke="#b8b9c1"/><g transform="translate(38 38) rotate('+(t.angle*45)+') scale('+(t.mirror?-1:1)+' 1)"><path d="'+shapes[t.shape]+'" fill="'+(t.fill?colors[t.shape]:'none')+'" stroke="'+colors[t.shape]+'" stroke-width="2.6" stroke-linejoin="round"/></g><circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="#252c39"/></svg>';
  }
  function add(id,topic,prompt,figures,answer,alts,explanation,columns){
   const opts=[answer,...alts],unique=new Set(opts.map(key));

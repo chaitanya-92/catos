@@ -1,5 +1,5 @@
 (function(g){
- const labels={grammar:'Grammar & tenses','sentence-correction':'Sentence correction',vocabulary:'Vocabulary & word usage','para-jumbles':'Para jumbles','fill-in-the-blanks':'Fill in the blanks'};
+ const labels={grammar:'Grammar & tenses','sentence-correction':'Sentence correction',vocabulary:'Vocabulary & word usage','para-jumbles':'Para jumbles','fill-in-the-blanks':'Fill in the blanks','para-completion':'Paragraph completion','para-summary':'Paragraph summary','odd-sentence-out':'Odd sentence out','critical-reading':'Critical reading'};
  const day=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
  const plus=(date,n)=>{const d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
  const hash=id=>{let h=2166136261;for(const c of id)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};

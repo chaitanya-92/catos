@@ -2,6 +2,14 @@
 
 Android-first practice arcade for MAH MBA CET, inspired by Munnicato. Package: `com.catos.cet`. Android 6+ with a current Android System WebView.
 
+## Root Quest · 0.9.0
+
+Use Play roots in Arcade, AIR 1 training, Practice → VARC or Learn → VARC. A web URL ending in #roots launches the game. The Android 8+ build Catos Roots installs alongside Catos Learn so the old app can still export a backup. Import the file in Progress before starting new sessions, since importing replaces the destination's history.
+
+Study 60 Greek and Latin root families, then practise identifying word parts, definitions and related words. CET mode uses new prompts with 20 terms from CETKing’s 2023–26 reports. Each feedback panel links to its source chapter. Content works offline. Active time on answered items counts towards daily VARC. Hints and mistakes stay due, and successful reviews advance after 1, 3, 7, 14 and 30 days.
+
+Run `node --test tests/roots.test.cjs` for content validation, navigation and review scheduling.
+
 ## Catos Learn for Android
 
 Open Learn on the Arcade screen for 70 foundation lessons and seven exam skills. Each skill has a worked example, guided turn, independent recall and scheduled review. The default daily recall target is 15 minutes. The 0.8.0 learning edition installs alongside 0.7.0. Transfer a backup through Progress or connect the same account under AIR 1 → Sync.

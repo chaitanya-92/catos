@@ -3,7 +3,7 @@ import re, subprocess, time
 from pathlib import Path
 from xml.etree import ElementTree
 
-PKG='com.catos.cet.arcade.study'
+PKG='com.catos.cet.arcade.roots'
 def adb(*args):
     return subprocess.check_output(['adb', *args],timeout=40)
 def launch():
@@ -45,6 +45,14 @@ try:
     launch()
     find('Start sprint')
     screenshot('home')
+    find('Play roots',True)
+    find('Play 5 questions')
+    screenshot('roots')
+    find('Play 5 questions',True)
+    find('1 / 5')
+    screenshot('root-round')
+    back()
+    back()
     find('Learn',True)
     find('Learn fractions and percentages')
     screenshot('learn')

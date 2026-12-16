@@ -18,10 +18,10 @@ test('classic mode starts offline and only the isolated AIR 1 activity permits s
  assert.ok(java('MainActivity').includes('setBlockNetworkLoads(true)'))
  assert.ok(!java('MainActivity').includes('setBlockNetworkLoads(false)'))
  const act=java('AirActivity')
- for(const part of ['shouldInterceptRequest','qslbxevjyenlvoxsykma.supabase.co','/auth/v1/','/rest/v1/','!request.isForMainFrame()','403,"Blocked"','setAllowFileAccess(false)','MIXED_CONTENT_NEVER_ALLOW'])assert.ok(act.includes(part))
+ for(const part of ['shouldInterceptRequest','api.dictionaryapi.dev','/api/v2/entries/en/','qslbxevjyenlvoxsykma.supabase.co','/auth/v1/','/rest/v1/','!request.isForMainFrame()','403,"Blocked"','setAllowFileAccess(false)','MIXED_CONTENT_NEVER_ALLOW'])assert.ok(act.includes(part))
  assert.ok(!act.includes('addJavascriptInterface'))
  const airIndex=fs.readFileSync(path.join(dir,'air/index.html'),'utf8')
- assert.ok(airIndex.includes("connect-src https://qslbxevjyenlvoxsykma.supabase.co;"))
+ assert.ok(airIndex.includes("connect-src https://api.dictionaryapi.dev https://qslbxevjyenlvoxsykma.supabase.co;"))
  assert.ok(airIndex.includes("default-src 'none'"))
  assert.ok(airIndex.includes('src="./edition.js"'))});
 

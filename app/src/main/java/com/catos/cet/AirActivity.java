@@ -34,6 +34,9 @@ public final class AirActivity extends Activity {
    @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest request){
     Uri u=request.getUrl();
     if("https".equals(u.getScheme()) && u.getPort()==-1){
+     if(!request.isForMainFrame() && "GET".equals(request.getMethod()) &&
+        "api.dictionaryapi.dev".equals(u.getHost()) && u.getPath()!=null &&
+        u.getPath().matches("/api/v2/entries/en/[a-z'-]{1,64}")) return null;
      if("qslbxevjyenlvoxsykma.supabase.co".equals(u.getHost()) && !request.isForMainFrame() &&
         (u.getPath().startsWith("/auth/v1/") || u.getPath().startsWith("/rest/v1/"))) return null;
      if(LOCAL.equals(u.getHost())){

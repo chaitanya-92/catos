@@ -1,0 +1,11 @@
+.lm .vocab-link{width:100%;margin:10px 0;background:#e3f5e9;color:#144a32;border:1px solid #afd7c0}
+.vocab.wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:620px;margin:auto;padding:20px 16px 64px;overflow-wrap:anywhere}
+.vocab>.link{justify-self:start}
+.vocab h1,.vocab p{margin:0}
+.vocab label,.vocab #v-list,.vocab article.panel{display:grid;gap:12px}
+.vocab input,.vocab textarea{display:block;width:100%;box-sizing:border-box;border:1px solid #aaa;border-radius:12px;padding:12px;background:white;color:#161b19;font:16px/1.45 sans-serif}
+.vocab .v-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.vocab strong{font-size:22px}
+.vocab blockquote{border-left:3px solid #79b494;padding-left:12px;margin:0;white-space:pre-line}
+.vocab button{min-height:42px}
+.vocab #v-status:empty{display:none}

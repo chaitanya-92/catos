@@ -152,6 +152,7 @@ function stats(){
  <p class="note">Local progress stays on this device. Optional syncing is under AIR 1. Clearing site data removes the local copy. ${edition==='Catos Android'&&!window.catosArcade?'':btn('backup','Export progress','link')+' · '+btn('restore','Import progress','link')}<input type="file" id="upload" accept="application/json" hidden></p>`
 }
 function render(top=false){
+ if(page==='words')return Vocabulary.draw(top)
  if(page==='roots')return RootQuest.draw(top)
  if(page==="learn")return Academy.draw(top)
  if(page==='test')return testScreen(top)
@@ -372,7 +373,7 @@ function actInGame(key,v){
  persist();showRun()
 }
 function backupText(){
- return JSON.stringify({format:2,wordRoots:state.wordRoots,academy:state.academy,air:state.air,hist:state.hist,days:state.days,bookmarks:state.bookmarks,sprints:state.sprints})
+ return JSON.stringify({format:2,vocabulary:state.vocabulary,wordRoots:state.wordRoots,academy:state.academy,air:state.air,hist:state.hist,days:state.days,bookmarks:state.bookmarks,sprints:state.sprints})
 }
 function backup(){
  if(window.catosArcade){window.location.href='catos://progress/export';return}
@@ -390,15 +391,17 @@ async function importProgress(file){
   if(![1,2].includes(v.format)||!Array.isArray(v.bookmarks)||!v.bookmarks.every(known)||![v.days,v.sprints,v.hist].every(x=>x&&typeof x==='object'&&!Array.isArray(x)))throw Error()
   for(const [k,h] of Object.entries(v.hist))if(!known(k)||![h.n,h.hits,h.last,h.ms,h.stage].every(count)||h.hits>h.n||h.stage>5||typeof h.miss!=='boolean'||!date(h.due))throw Error()
   for(const obj of [v.days,v.sprints])for(const [k,n] of Object.entries(obj))if(!date(k)||!count(n))throw Error()
+  const vocabulary=typeof Vocabulary==='undefined'||v.vocabulary===undefined?state.vocabulary:Vocabulary.validate(v.vocabulary)
   const safeAir=restoreAir(v.air)
   confirmAction('Import progress?','This replaces your current progress and any paused session.','Import',()=>{
-    state={sound:state.sound,run:null,hist:v.hist,days:v.days,bookmarks:[...new Set(v.bookmarks)],sprints:v.sprints,air:safeAir,wordRoots:typeof RootQuest!=='undefined'?RootQuest.validate(v.wordRoots):{},academy:Academy.validate(v.academy)}
+    state={vocabulary,sound:state.sound,run:null,hist:v.hist,days:v.days,bookmarks:[...new Set(v.bookmarks)],sprints:v.sprints,air:safeAir,wordRoots:typeof RootQuest!=='undefined'?RootQuest.validate(v.wordRoots):{},academy:Academy.validate(v.academy)}
     persist();render();notify('Progress imported')
   })
  }catch{notify('Select a valid Catos Arcade progress file.')}
 }
 function handle(action){
  const [key,...rest]=action.split(':'),v=rest.join(':')
+ if(key==='words')return Vocabulary.action(v)
  if(key==='root')return RootQuest.action(v)
  if(key==='learn')return Academy.action(v)
  if(key==='confirm'||key==='cancel'){
@@ -477,12 +480,14 @@ document.addEventListener('keydown',e=>{
  if(/^[1-5]$/.test(e.key)&&!examJump)testAction('select',Number(e.key)-1)
  if(e.key==='Escape')testAction('palette')
 })
+if(typeof Vocabulary!=="undefined")Vocabulary.init()
 if(typeof Academy!=="undefined")Academy.init()
 if(typeof RootQuest!=="undefined")RootQuest.init()
 render()
 
 resumeSync()
 window.airBack=()=>{
+ if(page==='words'&&!modal.open)return Vocabulary.back()
  if(page==='roots')return RootQuest.back()
  if(page==="learn")return Academy.back()
  if(modal.open){modal.close();return true}

@@ -51,6 +51,9 @@ public final class ArcadeActivity extends Activity {
                                 getAssets().open(path.substring(1)));
                         } catch (IOException ignored) {}
                     }
+                    if (!req.isForMainFrame() && "GET".equals(req.getMethod())
+                            && "api.dictionaryapi.dev".equals(uri.getHost())
+                            && path.matches("/api/v2/entries/en/[a-z'-]{1,64}")) return null;
                     if (!req.isForMainFrame() && "qslbxevjyenlvoxsykma.supabase.co".equals(uri.getHost())
                             && (path.startsWith("/auth/v1/") || path.startsWith("/rest/v1/"))) return null;
                 }

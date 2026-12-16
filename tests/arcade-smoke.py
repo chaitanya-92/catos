@@ -3,7 +3,7 @@ import re, subprocess, time
 from pathlib import Path
 from xml.etree import ElementTree
 
-PKG='com.catos.cet.arcade.roots'
+PKG='com.catos.cet.arcade.vocabulary'
 def adb(*args):
     return subprocess.check_output(['adb', *args],timeout=40)
 def launch():
@@ -56,6 +56,10 @@ try:
     find('Learn',True)
     find('Learn fractions and percentages')
     screenshot('learn')
+    find('My vocabulary.*',True)
+    find('Save words')
+    screenshot('words')
+    back()
     find('Learn fractions and percentages',True)
     find('Fractions and percentages')
     screenshot('fractions')

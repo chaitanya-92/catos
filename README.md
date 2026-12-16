@@ -2,6 +2,12 @@
 
 Android-first practice arcade for MAH MBA CET, inspired by Munnicato. Package: `com.catos.cet`. Android 6+ with a current Android System WebView.
 
+## Catos Learn Vocab · 0.10.0
+
+Open Learn → My vocabulary. Enter up to 50 English words separated by commas or line breaks. Saved words remain available offline. Catos sends pending words to the [Free Dictionary API](https://dictionaryapi.dev/) when online, including after reopening the app. The first available definition may differ from the passage. Tap Edit to correct it or add your own sentence. Review uses 1, 3, 7, 15 and 30 day intervals. Missed cards return tomorrow.
+
+The [Arcade workflow](https://github.com/chaitanya-92/catos/actions/workflows/arcade.yml) builds Catos-Learn-Vocab-0.10.0.apk for Android 8+. It installs separately from Learn and Roots. To transfer progress, export from the old app and import into the new one under Progress before practising. Vocabulary is included in file backups and stays out of account sync.
+
 ## Root Quest · 0.9.0
 
 Use Play roots in Arcade, AIR 1 training, Practice → VARC or Learn → VARC. A web URL ending in #roots launches the game. The Android 8+ build Catos Roots installs alongside Catos Learn so the old app can still export a backup. Import the file in Progress before starting new sessions, since importing replaces the destination's history.

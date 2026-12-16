@@ -74,6 +74,7 @@ const Academy=(()=>{
    <h1>Learn &amp; remember</h1><p>${countDone()} / 77 started · ${dueNow.length} due today</p>
    ${B((dueNow.length?'review/':'start/')+suggestion.id,dueNow.length?'Review now':'Learn '+esc(suggestion.name.toLowerCase()),'btn primary')}</div>${pet()}</section>`
   return `<main class="wrap lm"><div class="lm-top">${B('exit','Back to '+esc(labels[homePage]||'Arcade'),'link')}${B('guide',ico('info',17)+' How to remember','link')}</div>
+   ${typeof Vocabulary==='undefined'?'':Vocabulary.banner()}
    ${hero}
    <div class="lm-title"><h2>Daily revision</h2><b>${clock(done)} / ${plan} min</b></div>
    <div class="lm-controls">${Object.keys(plans).map(k=>B('plan/'+k,k+'m','lm-choice','aria-pressed="'+(Number(k)===plan)+'"')).join('')}</div>
